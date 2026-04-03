@@ -1,0 +1,38 @@
+﻿services:
+  bettingapi:
+    image: bettingapi
+    build:
+      context: .
+      dockerfile: BettingApi/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://0.0.0.0:8080
+      - ConnectionStrings__Default=Host=db;Port=5432;Database=bettingapi;Username=postgres;Password=postgres
+      - JwtConfig__Key=your-super-secret-key-change-this
+      - JwtConfig__Issuer=BettingApi
+      - JwtConfig__Audience=BettingApi
+      - JwtConfig__ExpiryInMinutes=60
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: bettingapi
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

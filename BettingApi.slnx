@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="compose.yaml" />
+  </Folder>
+  <Project Path="BettingApi.Tests/BettingApi.Tests.csproj" />
+  <Project Path="BettingApi\BettingApi.csproj" />
+</Solution>
